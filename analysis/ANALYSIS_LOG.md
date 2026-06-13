@@ -178,15 +178,22 @@ Run: `05_batch_monthly_rr.py` (2026-06-13)
 | 2025 | 7/12 | 58.3% | Mixed |
 | 2026 | 5/6 | **83.3%** | Consistent bearish |
 
-#### Key insight: direction only, not magnitude
+#### Key insight: not statistically significant
 
-The **58.9% binary accuracy** is mildly above coin flip, but the correlation between RR magnitude and actual BTC move is essentially **zero (r = 0.076, R-squared = 0.006)**. The RR tells us direction slightly better than chance, but tells us nothing about how much BTC will move.
+The **58.9% accuracy is not statistically significant**. With 56 samples,
+the standard error around the null hypothesis (50%) is 6.7%, placing this
+result at only **1.3 standard deviations** from a coin flip (p ≈ 0.18).
+
+The correlation between RR magnitude and actual BTC move is **zero**
+(r = 0.076, R-squared = 0.006). The RR explains **0.6%** of BTC return
+variance.
 
 Breaking it down:
-- **|RR| > 5%**: 17/29 correct (58.6%) — no better than the overall average
+- **|RR| > 5%**: 17/29 correct (58.6%) — identical to the overall average
 - **Wrong predictions**: 16/23 wrong calls had |BTC move| > 5% — expensive errors
 - **Best years**: Strong trends (2022 bear, 2026 bear) -> 66-83% accuracy
 - **Worst years**: Choppy markets (2023-2024) -> ~50% (coin flip)
+- Even the year-by-year variation is not reliable (12 samples per year)
 
 ### 4. Trimester window — T-90
 
@@ -296,8 +303,12 @@ Data available from at least **December 2024**. For T-30 windows, monthly expiri
 - [x] Update this log with validation and batch results
 - [ ] Cross-reference RR with on-chain metrics (MVRV, STH, Realized Price)
 - [ ] Evaluate optimal target delta (test 10-delta, 40-delta)
-- [ ] Investigate higher-order risk-neutral moments (variance risk premium, vol-of-vol)
-- [ ] Academic reference: Atanasova et al. (2026) "What Do Crypto Options Tell Us?"
+- [ ] Implement full IV curve fitting (SVI or spline) instead of 2-point RR
+- [ ] Compute variance risk premium (IV² - RV²) from full surface
+- [ ] Recover full risk-neutral distribution per Atanasova et al. (2026)
+- [ ] Reference paper: Atanasova, Miao, Segarra, Willeboordse (2026) — "What Do Crypto Options Tell Us? Risk Premia Implied by BTC Option Prices"
+- [ ] Reference paper: Chordia, Lin, Xiang (2021) — "Risk-neutral skewness, informed trading, and the cross section of stock returns"
+- [ ] Reference paper: Goncalves-Pinto, Grundy (2020) — "Why do option prices predict stock returns?"
 
 ---
 
